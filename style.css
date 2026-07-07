@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Espace Étudiant — Feuille de style
+   Direction : "carnet bleu" institutionnel — inspiré des plans techniques
+   et documents officiels. Grille de fond façon papier calque, coins
+   d'alignement discrets, repères en petites capitales monospace.
+   Palette : bleu marine profond / blanc / bleu-ciel.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  /* ---- Couleurs ---- */
+  --navy: #0B2545;             /* bleu marine profond, titres et fonds forts */
+  --blue-deep: #123B72;
+  --blue: #1D5FA3;              /* bleu principal, liens, boutons */
+  --blue-light: #4C86C4;
+  --sky: #4FB6E8;               /* bleu-ciel signature, accents */
+  --sky-soft: #DCEFFB;          /* bleu-ciel très pâle, fonds doux */
+
+  --white: #FFFFFF;
+  --paper: #FFFFFF;             /* cartes */
+  --bg: #F4F8FC;                /* fond général, blanc légèrement bleuté */
+  --line: #D7E4F0;              /* traits, séparateurs */
+  --text: #1B2A3B;
+  --text-muted: #5B6E82;
+
+  --danger: #B3402F;
+  --danger-bg: #FBEAE6;
+
+  /* ---- Typographie ---- */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ---- Échelle d'espacement ---- */
+  --sp-1: 0.5rem;
+  --sp-2: 0.85rem;
+  --sp-3: 1.25rem;
+  --sp-4: 2rem;
+  --sp-5: 3rem;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 12px 28px -14px rgba(11, 37, 69, 0.28);
+  --shadow-soft: 0 2px 10px rgba(11, 37, 69, 0.07);
+  --ease: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    /* grille "papier calque" très discrète */
+    linear-gradient(90deg, rgba(29, 95, 163, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(29, 95, 163, 0.05) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px, 28px 28px, auto;
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 var(--sp-2);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.3rem); font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+
+p { margin: 0 0 var(--sp-2); }
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ease), color var(--ease);
+}
+a:hover { color: var(--blue-deep); border-bottom-color: currentColor; }
+
+/* ---------- Cartes / sections ----------
+   Chaque <section> est une "fiche" : repères d'alignement façon plan
+   technique en haut à droite, liseré bleu en tête, ombre douce. */
+section {
+  position: relative;
+  max-width: 760px;
+  width: 100%;
+  margin: var(--sp-4) auto;
+  padding: var(--sp-4);
+  background-color: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 55%, var(--sky) 100%);
+}
+
+section::after {
+  /* repère d'alignement, façon plan technique */
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--sky);
+  border-right: 2px solid var(--sky);
+  opacity: 0.6;
+}
+
+/* ---------- En-tête du tableau de bord : bandeau institutionnel ---------- */
+.dashboard-header {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 100%);
+  color: var(--sky-soft);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+}
+
+.dashboard-header::before { background: var(--sky); }
+.dashboard-header::after { border-color: rgba(255, 255, 255, 0.5); }
+
+.dashboard-header h1 {
+  color: var(--white);
+  margin-bottom: var(--sp-1);
+}
+
+.dashboard-header p {
+  color: var(--sky-soft);
+  opacity: 0.85;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.dashboard-header h1::before {
+  content: "Espace étudiant";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: var(--sp-1);
+}
+
+.dashboard-header {
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Navigation / actions ---------- */
+.dashboard-nav ul,
+.dashboard-actions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.dashboard-nav li,
+.dashboard-actions li { flex: 1 1 auto; }
+
+.dashboard-nav a,
+.dashboard-actions a {
+  display: block;
+  text-align: center;
+  padding: 0.7rem var(--sp-3);
+  background-color: var(--sky-soft);
+  color: var(--blue-deep);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.dashboard-nav a:hover,
+.dashboard-actions a:hover {
+  background-color: var(--paper);
+  border-color: var(--sky);
+  color: var(--blue-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Formulaires ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--blue-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: -0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text);
+  transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+}
+
+textarea { min-height: 150px; resize: vertical; }
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background-color: var(--paper);
+  box-shadow: 0 0 0 4px rgba(29, 95, 163, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder { color: #9BAAB8; }
+
+/* ---------- Boutons ---------- */
+button,
+button[type="submit"] {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background-color: var(--blue);
+  color: var(--white);
+  box-shadow: 0 4px 14px -6px rgba(29, 95, 163, 0.6);
+  transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+button:hover {
+  background-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(11, 37, 69, 0.55);
+}
+
+button:active { transform: translateY(0); }
+
+button[type="button"] {
+  background-color: var(--paper);
+  color: var(--blue-deep);
+  border: 1.5px solid var(--blue-light);
+  box-shadow: none;
+}
+
+button[type="button"]:hover {
+  background-color: var(--sky-soft);
+  border-color: var(--blue);
+  color: var(--navy);
+}
+
+/* Suppression / danger — rouge conservé volontairement pour la convention
+   d'usage (action destructive), même hors palette bleu/blanc/bleu-ciel. */
+.confirmer button,
+.confirmer-pub button {
+  background-color: var(--danger);
+  box-shadow: 0 4px 14px -6px rgba(179, 64, 47, 0.55);
+}
+.confirmer button:hover,
+.confirmer-pub button:hover { background-color: #8f3323; }
+
+/* ---------- Messages ---------- */
+.message,
+section p:has(+ form),
+section p:has(+ section) {
+  display: inline-block;
+  padding: 0.6rem var(--sp-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--sky-soft);
+  color: var(--blue-deep);
+  font-weight: 600;
+  border-left: 3px solid var(--blue);
+}
+
+section form + p,
+section > p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Profil ---------- */
+.profil { padding-top: var(--sp-3); }
+
+.profil-nom,
+.profil-prenom,
+.profil-email {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.98rem;
+}
+
+.profil-email { border-bottom: none; }
+
+.profil strong {
+  color: var(--blue-deep);
+  font-weight: 600;
+  min-width: 90px;
+}
+
+/* ---------- Liste de publications ---------- */
+.liste-publication h1,
+.dashboard-pub h1 {
+  font-size: 1.3rem;
+  margin-bottom: var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.liste-publication h1::after,
+.dashboard-pub h1::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+
+.publication {
+  position: relative;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--sky);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  transition: box-shadow var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.publication:hover {
+  box-shadow: var(--shadow);
+  border-left-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.titre-p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: var(--sp-1);
+}
+
+.contenu-p {
+  color: var(--text);
+  margin-bottom: var(--sp-2);
+}
+
+.auteur-p,
+.date-p {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+  display: inline-block;
+}
+
+.auteur-p { margin-right: var(--sp-2); }
+
+.auteur-p strong,
+.date-p strong {
+  color: var(--blue-deep);
+  font-weight: 600;
+}
+
+/* Actions sur une publication (mes_publication.php) */
+.publication a {
+  display: inline-block;
+  margin-top: var(--sp-2);
+  margin-right: var(--sp-1);
+  padding: 0.4rem 0.9rem;
+  background-color: var(--sky-soft);
+  color: var(--blue-deep);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-bottom: none;
+}
+.publication a:hover { background-color: var(--blue); color: var(--white); }
+
+.publication form { display: inline-block; }
+
+.publication button {
+  margin-top: var(--sp-2);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  box-shadow: none;
+}
+.publication button:hover {
+  background-color: var(--danger);
+  color: var(--white);
+}
+
+/* ---------- Étape de suppression (confirmation) ---------- */
+.supprimer,
+.supprimer-pub,
+.confirmer,
+.confirmer-pub {
+  text-align: center;
+}
+.supprimer::before,
+.supprimer-pub::before { background: var(--sky); }
+.confirmer::before,
+.confirmer-pub::before { background: var(--danger); }
+/* ---------- Barre du haut + menu hamburger ---------- */
+.topbar {
+  max-width: 760px;
+  margin: var(--sp-3) auto 0;
+  padding: 0 var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 100%);
+  border: 1px solid var(--blue-deep);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.menu-toggle:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 20px;
+  background-color: var(--sky);
+  border-radius: 2px;
+  transition: transform var(--ease), opacity var(--ease);
+}
+
+.menu-toggle.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.is-active span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.dashboard-menu {
+  width: 100%;
+  max-width: 220px;
+  max-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  transition: max-height var(--ease);
+}
+
+.dashboard-menu.is-open {
+  max-height: 220px;
+  margin-top: var(--sp-1);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--sp-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  background-color: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+.dashboard-menu a {
+  display: block;
+  padding: 0.6rem var(--sp-2);
+  color: var(--sky-soft);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  border-bottom: none;
+  white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.dashboard-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    margin-top: var(--sp-2);
+    padding: 0 var(--sp-3);
+  }
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  section {
+    margin: var(--sp-3);
+    padding: var(--sp-3);
+  }
+  .dashboard-nav ul,
+  .dashboard-actions ul { flex-direction: column; }
+  .profil-nom, .profil-prenom, .profil-email {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
+/* ---------- Accessibilité ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Bouton retour en haut ---------- */
+.back-to-top {
+  position: fixed;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 100%);
+  color: var(--sky);
+  border: 1px solid var(--blue-deep);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--ease), transform var(--ease), visibility var(--ease), box-shadow var(--ease);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  box-shadow: 0 14px 28px -10px rgba(11, 37, 69, 0.55);
+  transform: translateY(-2px);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: var(--sp-2);
+    bottom: var(--sp-2);
+  }
+}
